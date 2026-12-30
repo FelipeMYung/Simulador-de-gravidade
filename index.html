@@ -21,18 +21,24 @@
       <h3 data-planeta="urano">Urano</h3>
       <h3 data-planeta="netuno">Netuno</h3>
     </section>
-    <section class="informacoes-planeta" id="infoPlaneta">
-    <h2 id="nomePlaneta"></h2>
+    <div id="principal">
+        <section class="informacoes-planeta" id="infoPlaneta">
+        <h2 id="nomePlaneta"></h2>
 
-    <p id="descricaoPlaneta"></p>
+        <p id="descricaoPlaneta"></p>
 
-    <p>
-        Gravidade: <strong id="gravidadePlaneta"></strong>
-    </p>
-</section>
-    <section class="espacodojogo">
-        <canvas id="jogo" width="980" height="616"></canvas>    
-    </section>
+        <p>
+            Gravidade: <strong id="gravidadePlaneta"></strong>
+        </p>
+        <p>
+        Temperatura média: <strong id="temperaturaPlaneta"></strong>
+        </p>
+      </section>
+      <section class="espacodojogo">
+          <canvas id="jogo" width="980" height="616"></canvas>    
+      </section>
+    </div>
+    <img src="./img/sistema_solar.png" alt="" id="img-educ">
   </main>
   <script src="Script.js" type="module"></script>
 </body>

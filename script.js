@@ -26,6 +26,8 @@ function trocarPlaneta(nome) {
 
   document.getElementById("gravidadePlaneta").textContent =
     (gravidade * 10).toFixed(2) + " m/s²";
+  document.getElementById("temperaturaPlaneta").textContent =
+    planeta.temperatura + " °C";
 }
 
 // Identificar os cliques nos planetas
