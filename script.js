@@ -47,7 +47,44 @@ function fundo() {
   }
 }
 
+class Plataforma {
+  constructor(x, y, largura, altura) {
+    this.x = x;
+    this.y = y;
+    this.largura = largura;
+    this.altura = altura;
+    this.hitbox = {
+  offsetX: 28,
+  offsetY: 10,
+  width: 24,
+  height: 70
+};
+  }
+
+  desenhar() {
+    ctx.fillStyle = "green";
+
+    ctx.fillRect(
+      this.x,
+      this.y,
+      this.largura,
+      this.altura
+    );
+  }
+}
+
 class Jogador {
+  desenharHitbox() {
+  ctx.strokeStyle = "red";
+  ctx.lineWidth = 2;
+
+  ctx.strokeRect(
+    this.posicao.x + this.hitbox.offsetX,
+    this.posicao.y + this.hitbox.offsetY,
+    this.hitbox.width,
+    this.hitbox.height
+  );
+}
   constructor() {
     this.posicao = {
       x: 100,
@@ -59,13 +96,21 @@ class Jogador {
       y: 0
     };
 
-    this.width = 80;
-    this.height = 100;
-    this.noChao = true;
+  this.width = 80;
+this.height = 100;
+
+// Área de colisão do personagem
+this.hitbox = {
+  offsetX: 20,
+  offsetY: 10,
+  width: 40,
+  height: 80
+};
   }
 
   desenhar() {
-    this.personagem();
+  this.personagem();
+  this.desenharHitbox();
   }
 
   personagem() {
@@ -90,25 +135,79 @@ class Jogador {
     }
   }
 
-  update() {
-    this.desenhar();
+  u
+update() {
+  this.desenhar();
 
-    this.posicao.y += this.velocidade.y;
-    this.posicao.x += this.velocidade.x;
+  // Posição anterior dos pés da hitbox
+  const peAnterior =
+    this.posicao.y +
+    this.hitbox.offsetY +
+    this.hitbox.height;
 
-    if (this.posicao.y + this.height + this.velocidade.y <= 570) {
-      this.velocidade.y += gravidade;
-      this.noChao = false;
-    }
-    else {
+  // Atualizar posição
+  this.posicao.y += this.velocidade.y;
+  this.posicao.x += this.velocidade.x;
+
+  // Aplicar gravidade
+  this.velocidade.y += gravidade;
+
+  this.noChao = false;
+
+  // Colisão com plataformas
+  plataformas.forEach((plataforma) => {
+
+    const peAtual =
+      this.posicao.y +
+      this.hitbox.offsetY +
+      this.hitbox.height;
+
+    const esquerda =
+      this.posicao.x + this.hitbox.offsetX;
+
+    const direita =
+      esquerda + this.hitbox.width;
+
+    if (
+      this.velocidade.y >= 0 &&
+      peAnterior <= plataforma.y &&
+      peAtual >= plataforma.y &&
+      direita > plataforma.x &&
+      esquerda < plataforma.x + plataforma.largura
+    ) {
+      this.posicao.y =
+        plataforma.y -
+        this.hitbox.offsetY -
+        this.hitbox.height;
+
       this.velocidade.y = 0;
-      this.posicao.y = 570 - this.height;
       this.noChao = true;
     }
+  });
+
+  // Colisão com o chão
+  const peAtual =
+    this.posicao.y +
+    this.hitbox.offsetY +
+    this.hitbox.height;
+
+  if (peAtual >= 530) {
+    this.posicao.y =
+      530 -
+      this.hitbox.offsetY -
+      this.hitbox.height;
+
+    this.velocidade.y = 0;
+    this.noChao = true;
   }
 }
 
+}
 
+const plataformas = [
+  new Plataforma(230, 520, 130, 15),
+  new Plataforma(420, 505, 130, 15)
+];
 const jogador = new Jogador();
 
 const botoes = {
@@ -127,7 +226,9 @@ function animate() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   fundo();
-
+  plataformas.forEach((plataforma) => {
+  plataforma.desenhar();
+});
   jogador.update();
 
   if (botoes.direita.pressed) {
