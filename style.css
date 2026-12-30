@@ -1,4 +1,6 @@
 
+/* CONFIGURAÇÕES GERAIS */
+
 * {
     margin: 0;
     padding: 0;
@@ -8,66 +10,81 @@
 
 body {
     min-height: 100vh;
-    background-color: rgb(78, 77, 77);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    background: #292d35;
+    color: white;
 }
+
+main {
+    width: 100%;
+    padding: 0 25px 40px;
+}
+
+/* CABEÇALHO */
 
 header {
     width: 100%;
-    padding: 20px;
+    padding: 30px 20px;
     text-align: center;
-    color: white;
+    background: #20242b;
+    border-bottom: 2px solid #3c4655;
 }
+
+header h1 {
+    font-size: 30px;
+    letter-spacing: 1px;
+}
+
+/* SELEÇÃO DOS PLANETAS */
 
 .planetas {
     display: flex;
     justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 15px;
-    margin: 15px 20px 25px;
+    gap: 12px;
+    margin: 25px auto;
 }
 
 .planetas h3 {
     color: white;
-    padding: 12px 18px;
-    background-color: rgb(45, 45, 45);
+    padding: 12px 20px;
+    background: #3b414c;
+    border: 1px solid #515b6a;
     border-radius: 8px;
     cursor: pointer;
-    transition: 0.2s;
+    transition: 0.2s ease;
 }
 
 .planetas h3:hover {
-    background-color: rgb(100, 100, 100);
+    background: #527da7;
     transform: translateY(-3px);
 }
 
+/* ÁREA PRINCIPAL */
 
 #principal {
     display: flex;
-    flex-direction: row;
-    align-items: center;
+    align-items: stretch;
     justify-content: center;
-    gap: 25px;
+    gap: 20px;
 
     width: 100%;
-    max-width: 1500px;
-    padding: 15px 25px;
+    max-width: 1450px;
     margin: 0 auto;
 }
 
+/* CANVAS */
 
 .espacodojogo {
     order: 1;
-    flex: 1 1 65%;
+    flex: 2 1 65%;
     min-width: 0;
-    max-width: 980px;
 
     overflow: hidden;
-    background-color: black;
-    border: 3px solid rgb(30, 30, 30);
-    border-radius: 8px;
+    background: black;
+    border: 2px solid #465366;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
 }
 
 canvas {
@@ -76,6 +93,7 @@ canvas {
     height: auto;
 }
 
+/* INFORMAÇÕES DO PLANETA */
 
 .informacoes-planeta {
     order: 2;
@@ -84,32 +102,96 @@ canvas {
     max-width: 420px;
 
     padding: 25px;
-    background-color: rgb(35, 35, 35);
-    color: white;
-    border-radius: 8px;
-    border-left: 5px solid rgb(70, 150, 220);
+    background: #353c47;
+    border: 1px solid #4b5666;
+    border-left: 5px solid #55a5e8;
+    border-radius: 12px;
 }
 
 .informacoes-planeta h2 {
-    margin-bottom: 15px;
+    font-size: 25px;
+    margin-bottom: 20px;
+    color: #79baff;
 }
 
 .informacoes-planeta p {
-    margin-bottom: 12px;
-    line-height: 1.6;
+    margin-bottom: 15px;
+    line-height: 1.7;
+    font-size: 14px;
 }
+
+.informacoes-planeta strong {
+    color: #8bc5ff;
+}
+
+/* ÁREA EDUCATIVA */
+
+.info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+
+    width: 100%;
+    max-width: 1450px;
+    margin: 35px auto 0;
+    padding: 30px;
+
+    background: #353c47;
+    border: 1px solid #4b5666;
+    border-radius: 12px;
+}
+
+/* IMAGEM EDUCATIVA */
 
 #img-educ {
     display: block;
-    width: min(900px, 95%);
+    width: 45%;
+    max-width: 650px;
     height: auto;
-    margin: 25px auto;
+    border-radius: 8px;
 }
 
+/* TEXTO EDUCATIVO */
 
-@media (max-width: 850px) {
+.info-texto {
+    flex: 1;
+    min-width: 0;
+}
+
+.info-texto h3 {
+    font-size: 20px;
+    color: #79baff;
+    margin-bottom: 18px;
+}
+
+.info-texto p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.info-texto ul {
+    padding-left: 22px;
+}
+
+.info-texto li {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+.info-texto strong {
+    color: #8bc5ff;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+
     #principal {
         flex-direction: column;
+        align-items: center;
     }
 
     .espacodojogo,
@@ -117,5 +199,43 @@ canvas {
         width: 100%;
         max-width: 700px;
         flex: none;
+    }
+
+    .info {
+        flex-direction: column;
+        max-width: 700px;
+    }
+
+    #img-educ {
+        width: 100%;
+    }
+
+    .info-texto {
+        width: 100%;
+    }
+}
+
+@media (max-width: 500px) {
+
+    main {
+        padding: 0 12px 25px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .planetas {
+        gap: 8px;
+    }
+
+    .planetas h3 {
+        padding: 10px 13px;
+        font-size: 13px;
+    }
+
+    .informacoes-planeta,
+    .info {
+        padding: 18px;
     }
 }
